@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPay Guard — AI agent spending limits on Stellar</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; background:#0b1020; color:#e8ecf8; }
+  h1 { font-size: 1.6rem; } .sub { color:#9aa7c7; }
+  .card { background:#141b33; border:1px solid #26315c; border-radius:12px; padding:1rem 1.25rem; margin:1rem 0; }
+  code { word-break: break-all; color:#ffd479; }
+  button { background:#2f6fed; color:white; border:0; border-radius:8px; padding:.45rem 1rem; cursor:pointer; margin-right:.5rem; }
+  button.reject { background:#b23a48; }
+  a { color:#7db4ff; } li { margin:.6rem 0; }
+  .held { border-left:4px solid #ffb020; padding-left:.75rem; }
+</style>
+</head>
+<body>
+<h1>🛡️ AgentPay Guard</h1>
+<p class="sub">Your AI agent can pay for APIs and services on Stellar — but only inside hard limits you set.
+Anything over the cap, or to an unknown address, is held for your one-tap approval. Every decision
+leaves a verifiable on-chain receipt.</p>
+
+<div class="card">
+  <div>Agent wallet: <code id="agent">…</code></div>
+  <div>Balance: <b id="balance">…</b> XLM (testnet)</div>
+  <div id="policy">…</div>
+</div>
+
+<div class="card">
+  <h2>⏸️ Waiting for your approval</h2>
+  <ul id="pending"><li>Nothing held right now.</li></ul>
+</div>
+
+<div class="card">
+  <h2>🧾 Receipts (on-chain, verifiable)</h2>
+  <ul id="receipts"><li>No payments yet. Run <code>npm run demo</code> or POST /api/pay.</li></ul>
+</div>
+
+<script>
+async function refresh() {
+  const s = await (await fetch("/api/state")).json();
+  document.getElementById("agent").textContent = s.agentPublicKey;
+  document.getElementById("balance").textContent = s.balanceXlm ?? "?";
+  document.getElementById("policy").textContent =
+    `Per-transaction cap ${s.policy.perTxCapXlm} XLM · daily cap ${s.policy.dailyCapXlm} XLM · ` +
+    `spent today ${s.policy.spentTodayXlm} XLM · allowlisted recipients: ${s.policy.allowlist.length}`;
+  const p = document.getElementById("pending");
+  p.innerHTML = s.pending.length ? "" : "<li>Nothing held right now.</li>";
+  for (const h of s.pending) {
+    const li = document.createElement("li");
+    li.className = "held";
+    li.innerHTML = `<b>${h.amountXlm} XLM</b> → <code>${h.to}</code><br>${h.purpose || ""} · held: ${h.reasons.join(", ")}<br>`;
+    for (const action of ["approve", "reject"]) {
+      const b = document.createElement("button");
+      b.textContent = action === "approve" ? "✅ Approve & pay" : "⛔ Reject";
+      if (action === "reject") b.className = "reject";
+      b.onclick = async () => { await fetch(`/api/approvals/${h.id}/${action}`, { method: "POST" }); refresh(); };
+      li.appendChild(b);
+    }
+    p.appendChild(li);
+  }
+  const r = document.getElementById("receipts");
+  r.innerHTML = s.receipts.length ? "" : r.innerHTML;
+  for (const x of [...s.receipts].reverse()) {
+    const li = document.createElement("li");
+    li.innerHTML = `${x.status === "paid" ? "✅" : "⛔"} <b>${x.amountXlm} XLM</b> ${x.status} · ${x.purpose || ""} · ` +
+      `<a href="${x.explorer}" target="_blank" rel="noopener">tx ${x.txHash.slice(0, 12)}…</a>`;
+    r.appendChild(li);
+  }
+}
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

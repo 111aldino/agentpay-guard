@@ -1,0 +1,18 @@
+{
+  "name": "agentpay-guard",
+  "version": "0.1.0",
+  "description": "Hard spending limits for AI agent wallets on Stellar: caps, allowlist, human approval, on-chain receipts.",
+  "main": "index.js",
+  "scripts": {
+    "demo": "node src/demo.js",
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "type": "module"
+}

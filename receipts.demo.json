@@ -1,0 +1,73 @@
+{
+  "agent": "GDJGDPN67QIBDEQC6BFKEJD5ZE5RCTVU3NDQNZQ434JBTZSYL6HSLK4T",
+  "merchant": "GB7OOVY7ZJTRSUDWZAXRWZO2W55TJFUK2E7YGCMBUUIX3COHFFDCK7CM",
+  "stranger": "GDY57XFNWCLYOMSLUIDSY5SEPB6QQKHP5MSGMXBTLZXFBVEOBM7CNBCH",
+  "steps": [
+    {
+      "label": "1. Pay merchant 2 XLM for API credits",
+      "status": "paid",
+      "kind": "pay",
+      "id": "a87558db",
+      "to": "GB7OOVY7ZJTRSUDWZAXRWZO2W55TJFUK2E7YGCMBUUIX3COHFFDCK7CM",
+      "amountXlm": "2",
+      "purpose": "API credits",
+      "txHash": "5d272ad295c35b5c489c6830fdca3a543a9727fa6b48b6f5fcee962bc8bd270e",
+      "ledger": 6357819,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/5d272ad295c35b5c489c6830fdca3a543a9727fa6b48b6f5fcee962bc8bd270e",
+      "settledAt": "2026-12-21T00:25:51.522Z"
+    },
+    {
+      "label": "2. Pay merchant 50 XLM (over cap)",
+      "status": "held",
+      "id": "dc89b62b",
+      "to": "GB7OOVY7ZJTRSUDWZAXRWZO2W55TJFUK2E7YGCMBUUIX3COHFFDCK7CM",
+      "amountXlm": "50",
+      "purpose": "bulk credits",
+      "reasons": [
+        "over-per-transaction-cap",
+        "over-daily-cap"
+      ],
+      "requestedAt": "2026-12-21T00:25:51.523Z"
+    },
+    {
+      "label": "3. Pay stranger 1 XLM (not allowlisted)",
+      "status": "held",
+      "id": "0a8c1cf6",
+      "to": "GDY57XFNWCLYOMSLUIDSY5SEPB6QQKHP5MSGMXBTLZXFBVEOBM7CNBCH",
+      "amountXlm": "1",
+      "purpose": "??? ",
+      "reasons": [
+        "recipient-not-allowlisted"
+      ],
+      "requestedAt": "2026-12-21T00:25:51.523Z"
+    },
+    {
+      "label": "4. Human approves the 50 XLM payment",
+      "status": "paid",
+      "kind": "approved",
+      "id": "dc89b62b",
+      "to": "GB7OOVY7ZJTRSUDWZAXRWZO2W55TJFUK2E7YGCMBUUIX3COHFFDCK7CM",
+      "amountXlm": "50",
+      "purpose": "bulk credits",
+      "txHash": "65638a26cd6b5b09d1f692fa0fa72c176337780898019fd0800c0bccd5ebcbc2",
+      "ledger": 6357820,
+      "explorer": "https://stellar.expert/explorer/testnet/tx/65638a26cd6b5b09d1f692fa0fa72c176337780898019fd0800c0bccd5ebcbc2",
+      "settledAt": "2026-12-21T00:25:56.981Z"
+    },
+    {
+      "label": "5. Human rejects the stranger payment",
+      "status": "rejected",
+      "id": "0a8c1cf6",
+      "to": "GDY57XFNWCLYOMSLUIDSY5SEPB6QQKHP5MSGMXBTLZXFBVEOBM7CNBCH",
+      "amountXlm": "1",
+      "purpose": "??? ",
+      "reasons": [
+        "recipient-not-allowlisted"
+      ],
+      "requestedAt": "2026-12-21T00:25:51.523Z",
+      "txHash": "15f474df224fbc254f6b141a633990722301a35df188a3e6d3efdebfed708165",
+      "explorer": "https://stellar.expert/explorer/testnet/tx/15f474df224fbc254f6b141a633990722301a35df188a3e6d3efdebfed708165",
+      "settledAt": "2026-12-21T00:26:01.224Z"
+    }
+  ]
+}
