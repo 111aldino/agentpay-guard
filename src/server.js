@@ -30,8 +30,11 @@ const wallet = new AgentWallet({
   },
 });
 
-await wallet.fund().catch((e) => console.error("friendbot:", e.message));
-console.log(`Agent wallet ${wallet.publicKey} balance ${await wallet.balanceXlm().catch(() => "?")} XLM (testnet)`);
+// Listen immediately; funding/balance happen in the background so the
+// dashboard is up even while Friendbot is slow.
+wallet.fund()
+  .then(async () => console.log(`Agent wallet ${wallet.publicKey} balance ${await wallet.balanceXlm()} XLM (testnet)`))
+  .catch((e) => console.error("friendbot:", e.message));
 
 const page = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 
